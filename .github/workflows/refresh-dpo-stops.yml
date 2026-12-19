@@ -11,9 +11,11 @@ concurrency:
 jobs:
   catalog:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Test DPO catalog refresh
+        run: python3 -m unittest discover -s tests -p test_refresh_dpo_stops.py -v
       - name: Download and validate official DPO stop list
         env:
           CATALOG_DEST: dpo-stops.json
